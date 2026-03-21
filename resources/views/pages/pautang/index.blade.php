@@ -53,9 +53,6 @@
             <x-ui.stat-card label="Paid" :value="$pautangs->where('status', 'paid')->count()" />
         </div>
 
-        <div class="mb-2 flex items-center justify-between">
-            <p class="text-xs font-semibold text-zinc-400">Utang list</p>
-        </div>
         <div class="mb-2 flex gap-2">
             <input id="utangSearchInput" type="search" placeholder="Search customer..."
                 class="flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none" />

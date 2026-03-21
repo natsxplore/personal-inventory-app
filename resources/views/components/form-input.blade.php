@@ -34,7 +34,7 @@
             @if($inputmode) inputmode="{{ $inputmode }}" @endif
             @if($required) required @endif
             {{ $attributes->class([
-                'w-full rounded-xl border border-slate-300 bg-white py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-4 focus:ring-orange-100',
+                'w-full rounded-xl border border-slate-300 bg-white py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100',
                 'pl-10' => $hasIcon,
                 'pl-4' => !$hasIcon,
                 'pr-10' => $hasRightSlot,
@@ -49,7 +49,7 @@
 
     @if($showError)
         @error($name)
-            <span class="mt-1 block text-xs font-medium text-orange-700">{{ $message }}</span>
+            <span class="mt-1 block text-xs font-medium text-brand-700">{{ $message }}</span>
         @enderror
     @endif
 </div>

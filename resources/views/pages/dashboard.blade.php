@@ -5,12 +5,12 @@
 
 @section('content')
 <section class="mx-auto min-h-[100dvh] w-full max-w-md bg-[#f5f0eb] pb-24">
-    <header class="rounded-b-[2rem] bg-gradient-to-r from-orange-900 via-orange-700 to-orange-500 px-5 pb-7 pt-10 text-white shadow-lg shadow-orange-900/25">
+    <header class="rounded-b-[2rem] bg-brand-700 px-5 pb-7 pt-10 text-white shadow-lg shadow-brand-900/20">
         <div class="flex items-start justify-between gap-3">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-orange-100">Today</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-100">Today</p>
                 <h1 class="mt-1 text-2xl font-bold">Sophia Store</h1>
-                <p class="mt-1 text-xs text-orange-100/90">{{ now()->format('l, F j Y') }}</p>
+                <p class="mt-1 text-xs text-brand-100/90">{{ now()->format('l, F j Y') }}</p>
             </div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
@@ -22,15 +22,15 @@
 
         <div class="mt-4 grid grid-cols-3 gap-2">
             <div class="rounded-xl bg-white/15 px-3 py-2 backdrop-blur">
-                <p class="text-[10px] uppercase tracking-wide text-orange-100/80">Net Sales</p>
+                <p class="text-[10px] uppercase tracking-wide text-brand-100/80">Net Sales</p>
                 <p class="mt-0.5 text-sm font-bold">₱{{ number_format($netSales ?? 0, 2) }}</p>
             </div>
             <div class="rounded-xl bg-white/15 px-3 py-2 backdrop-blur">
-                <p class="text-[10px] uppercase tracking-wide text-orange-100/80">Utang</p>
+                <p class="text-[10px] uppercase tracking-wide text-brand-100/80">Utang</p>
                 <p class="mt-0.5 text-sm font-bold">{{ $activeUtangCount ?? 0 }}</p>
             </div>
             <div class="rounded-xl bg-white/15 px-3 py-2 backdrop-blur">
-                <p class="text-[10px] uppercase tracking-wide text-orange-100/80">Due Today</p>
+                <p class="text-[10px] uppercase tracking-wide text-brand-100/80">Due Today</p>
                 <p class="mt-0.5 text-sm font-bold">{{ $dueTodayCount ?? 0 }}</p>
             </div>
         </div>
@@ -57,14 +57,14 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-            <a href="{{ route('sales.create') }}" class="flex items-center justify-center rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white shadow-sm active:scale-95 transition-transform">+ New Sale</a>
-            <a href="{{ route('pautang.index') }}" class="flex items-center justify-center rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-sm active:scale-95 transition-transform">Manage Utang</a>
+            <a href="{{ route('sales.create') }}" class="flex items-center justify-center rounded-xl bg-brand-600 py-2.5 text-xs font-bold text-white shadow-sm active:scale-95 transition-transform">+ New Sale</a>
+            <a href="{{ route('pautang.index') }}" class="flex items-center justify-center rounded-xl bg-brand-700 py-2.5 text-xs font-bold text-white shadow-sm active:scale-95 transition-transform">Manage Utang</a>
         </div>
 
         <section class="overflow-hidden rounded-2xl bg-white shadow-sm shadow-black/5 ring-1 ring-black/5">
             <div class="flex items-center justify-between border-b border-zinc-100 px-4 py-2.5">
                 <h2 class="text-xs font-bold uppercase tracking-wide text-zinc-500">Low Stock Alerts</h2>
-                <a href="{{ route('inventory.index') }}" class="text-xs font-semibold text-orange-600">See all</a>
+                <a href="{{ route('inventory.index') }}" class="text-xs font-semibold text-brand-600">See all</a>
             </div>
             <div class="divide-y divide-zinc-100">
                 @forelse ($lowStockItems ?? [] as $item)
@@ -84,7 +84,7 @@
         <section class="overflow-hidden rounded-2xl bg-white shadow-sm shadow-black/5 ring-1 ring-black/5">
             <div class="flex items-center justify-between border-b border-zinc-100 px-4 py-2.5">
                 <h2 class="text-xs font-bold uppercase tracking-wide text-zinc-500">Recent Transactions</h2>
-                <a href="{{ route('sales.index') }}" class="text-xs font-semibold text-orange-600">See all</a>
+                <a href="{{ route('sales.index') }}" class="text-xs font-semibold text-brand-600">See all</a>
             </div>
             <div class="divide-y divide-zinc-100">
                 @forelse ($recentTransactions ?? [] as $tx)

@@ -17,10 +17,11 @@ class LoginController extends Controller
 
     public function store(LoginRequest $request): RedirectResponse|JsonResponse
     {
-        $credentials = $request->only('email', 'password');
+        $login = (string) $request->input('login');
+        $password = (string) $request->input('password');
         $remember = $request->boolean('remember');
 
-        $this->authService->login($credentials, $remember);
+        $this->authService->login($login, $password, $remember);
         $request->session()->regenerate();
 
         $redirectTo = route('dashboard');

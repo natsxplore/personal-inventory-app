@@ -3,54 +3,15 @@
 @section('title', 'Sales Returns — Sophia Store')
 @section('body_class', 'bg-[#f5f0eb]')
 
-@push('styles')
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<style>
-    #returnForm .select2-container {
-        width: 100% !important;
-    }
-    #returnForm .select2-container .select2-selection--single {
-        height: 40px;
-        border-radius: 0.85rem;
-        border: 1px solid rgb(228 228 231);
-        background: rgb(250 250 250);
-    }
-    #returnForm .select2-container--default .select2-selection--single .select2-selection__rendered {
-        line-height: 38px;
-        padding-left: 0.75rem;
-        padding-right: 2rem;
-        font-size: 0.875rem;
-        color: rgb(39 39 42);
-    }
-    #returnForm .select2-dropdown {
-        border: 1px solid rgb(228 228 231);
-        border-radius: 0.85rem;
-        overflow: hidden;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-    }
-</style>
-@endpush
-
 @section('content')
-<main class="mx-auto flex min-h-svh w-full max-w-md flex-col pb-28">
-    <div class="bg-gradient-to-br from-orange-900 to-orange-500 px-5 pb-6 pt-12">
-        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200/70">Returns</p>
-        <div class="mt-1 flex items-center justify-between gap-3">
-            <h1 style="font-family:'Playfair Display',serif;" class="text-2xl font-extrabold leading-tight text-white">
-                Sales Return
-            </h1>
-            <a href="{{ route('dashboard') }}"
-               class="flex items-center gap-1 rounded-xl border border-white/30 bg-white/20 px-3 py-2 text-[11px] font-bold text-white active:scale-95 transition-transform">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                Back
-            </a>
-        </div>
-        <p class="mt-2 max-w-xs text-xs leading-relaxed text-orange-100/90">
-            Select sold items, set return quantity, and process refund safely.
-        </p>
-    </div>
-
-    <form id="returnForm" method="POST" action="{{ route('returns.store') }}" class="flex flex-col gap-3 px-4 pt-4">
+<x-ui.mobile-page
+    eyebrow="Returns"
+    title="Sales Return"
+    subtitle="Select sold items, set return quantity, and process refund safely."
+    :back-href="route('dashboard')"
+    contentPaddingTop="pt-4"
+>
+    <form id="returnForm" method="POST" action="{{ route('returns.store') }}" class="flex flex-col gap-3">
         @csrf
         <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
             <div class="flex items-center justify-between">
@@ -64,7 +25,7 @@
                 <input id="returnQty" type="number" min="1" value="1"
                        class="w-20 rounded-xl border border-zinc-200 px-2 py-2 text-center text-sm outline-none" />
                 <button id="addReturnItemBtn" type="button"
-                        class="rounded-xl bg-orange-100 px-3 py-2 text-[11px] font-semibold text-orange-700">+ Add</button>
+                        class="rounded-xl bg-brand-100 px-3 py-2 text-[11px] font-semibold text-brand-700">+ Add</button>
             </div>
             <div id="returnItemsList" class="mt-3 space-y-2"></div>
             <div id="returnItemsEmpty" class="mt-3 rounded-xl border border-dashed border-zinc-200 px-3 py-3 text-center text-xs text-zinc-400">
@@ -89,11 +50,11 @@
                 <button id="clearReturnBtn" type="button"
                         class="rounded-xl bg-zinc-100 px-3 py-2 text-sm font-semibold text-zinc-700">Clear</button>
                 <button id="submitReturnBtn" type="submit"
-                        class="rounded-xl bg-orange-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">Process Return</button>
+                        class="rounded-xl bg-brand-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">Process Return</button>
             </div>
         </div>
     </form>
-</main>
+</x-ui.mobile-page>
 <x-mobile-bottom-nav />
 @endsection
 
@@ -266,6 +227,7 @@ $(function () {
         }
 
         $submitBtn.prop('disabled', true).text('Processing...');
+        showBlockUI({ title: 'Processing return', subtitle: 'Please wait...' });
         try {
             const response = await axios.post(this.action, new FormData(this), {
                 headers: {
@@ -273,10 +235,12 @@ $(function () {
                     'Accept': 'application/json'
                 }
             });
+            hideBlockUI();
 
             await showAlert('success', response?.data?.message || 'Return processed successfully.');
             window.location.href = '{{ route('returns.index') }}';
         } catch (error) {
+            hideBlockUI();
             const message = error?.response?.data?.errors
                 ? Object.values(error.response.data.errors).flat()[0]
                 : error?.response?.data?.message;

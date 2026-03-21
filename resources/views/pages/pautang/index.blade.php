@@ -4,22 +4,7 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @push('styles')
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
-    #pautangForm .select2-container {
-        width: 100% !important;
-    }
-    #pautangForm .select2-container .select2-selection--single {
-        height: 40px;
-        border-radius: 0.85rem;
-        border: 1px solid rgb(228 228 231);
-        background: rgb(250 250 250);
-    }
-    #pautangForm .select2-container--default .select2-selection--single .select2-selection__rendered {
-        line-height: 38px;
-        padding-left: 0.75rem;
-        font-size: 0.875rem;
-    }
     .utang-status-badge {
         border-radius: 9999px;
         padding: 0.125rem 0.5rem;
@@ -35,45 +20,30 @@
 @endpush
 
 @section('content')
-<main class="mx-auto flex min-h-svh w-full max-w-md flex-col pb-28">
-    <div class="bg-gradient-to-br from-orange-900 to-orange-500 px-5 pb-6 pt-12">
-        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200/70">Pautang</p>
-        <div class="mt-1 flex items-center justify-between gap-3">
-            <h1 style="font-family:'Playfair Display',serif;" class="text-2xl font-extrabold leading-tight text-white">
-                Customer Credit
-            </h1>
-            <div class="flex gap-2 shrink-0">
-                <button id="openAddPautangModal" type="button"
-                    class="flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-orange-700 active:scale-95 transition-transform shadow-sm">
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-                    Add Utang
-                </button>
-                <a href="{{ route('dashboard') }}"
-                    class="flex items-center gap-1 rounded-xl border border-white/30 bg-white/20 px-3 py-2 text-[11px] font-bold text-white active:scale-95 transition-transform">
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                    Back
-                </a>
-            </div>
+<x-ui.mobile-page
+    eyebrow="Pautang"
+    title="Listahan ng Pautang"
+    subtitle=""
+    contentPaddingTop="pt-2"
+>
+    <x-slot:actions>
+        <div class="flex shrink-0 gap-2">
+            <button id="openAddPautangModal" type="button"
+                class="flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-brand-700 shadow-sm transition-transform active:scale-95">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                Add Utang
+            </button>
+            <a href="{{ route('dashboard') }}"
+                class="flex items-center gap-1 rounded-xl border border-white/30 bg-white/20 px-3 py-2 text-[11px] font-bold text-white transition-transform active:scale-95">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                Back
+            </a>
         </div>
-        <p class="mt-2 max-w-xs text-xs leading-relaxed text-orange-100/90">
-            Create customer credit records and collect partial payments.
-        </p>
-    </div>
-
-    <div class="px-4 pt-2">
+    </x-slot:actions>
         <div class="mb-3 grid grid-cols-3 gap-2">
-            <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Total Utang</p>
-                <p class="mt-1 text-sm font-extrabold text-zinc-900">₱{{ number_format($pautangs->sum('balance_amount'), 2) }}</p>
-            </div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Active</p>
-                <p class="mt-1 text-sm font-extrabold text-zinc-900">{{ $pautangs->whereIn('status', ['unpaid', 'partial'])->count() }}</p>
-            </div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Paid</p>
-                <p class="mt-1 text-sm font-extrabold text-zinc-900">{{ $pautangs->where('status', 'paid')->count() }}</p>
-            </div>
+            <x-ui.stat-card label="Total Utang" :value="'₱' . number_format($pautangs->sum('balance_amount'), 2)" />
+            <x-ui.stat-card label="Active" :value="$pautangs->whereIn('status', ['unpaid', 'partial'])->count()" />
+            <x-ui.stat-card label="Paid" :value="$pautangs->where('status', 'paid')->count()" />
         </div>
 
         <div class="mb-2 flex items-center justify-between">
@@ -108,7 +78,7 @@
                             <p class="truncate text-sm font-semibold text-zinc-900">{{ $pautang->customer_name }}</p>
                             <span class="utang-status-badge utang-status-{{ $pautang->status }}">{{ $pautang->status }}</span>
                         </div>
-                        <p class="text-right text-sm font-extrabold text-orange-700">₱{{ number_format($pautang->balance_amount, 2) }}</p>
+                        <p class="text-right text-sm font-extrabold text-brand-700">₱{{ number_format($pautang->balance_amount, 2) }}</p>
                         <p class="text-right text-[11px] text-zinc-500">{{ $pautang->due_date ? $pautang->due_date->format('M d, Y') : '-' }}</p>
                         <div class="text-right">
                             <button type="button" class="recordPaymentBtn rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700">
@@ -141,8 +111,7 @@
                 </div>
             @endforelse
         </div>
-    </div>
-</main>
+</x-ui.mobile-page>
 
 <x-modal id="addPautangModal" title="Save Pautang" closeButtonId="closeAddPautangModal">
     <form id="pautangForm" method="POST" action="{{ route('pautang.store') }}" class="flex flex-col gap-3">
@@ -175,7 +144,7 @@
                 <input id="itemQty" type="number" min="1" value="1"
                         class="w-20 rounded-xl border border-zinc-200 px-2 py-2 text-center text-sm outline-none" />
                 <button id="addPautangItemBtn" type="button"
-                        class="rounded-xl bg-orange-100 px-3 py-2 text-[11px] font-semibold text-orange-700">+ Add</button>
+                        class="rounded-xl bg-brand-100 px-3 py-2 text-[11px] font-semibold text-brand-700">+ Add</button>
             </div>
             <div id="pautangItemsList" class="mt-3 space-y-2"></div>
             <div id="pautangItemsEmpty" class="mt-3 rounded-xl border border-dashed border-zinc-200 px-3 py-3 text-center text-xs text-zinc-400">
@@ -202,7 +171,7 @@
             </div>
             <div class="mt-3 grid grid-cols-2 gap-2">
                 <button id="clearPautangBtn" type="button" class="rounded-xl bg-zinc-100 px-3 py-2 text-sm font-semibold text-zinc-700">Clear</button>
-                <button id="savePautangBtn" type="submit" class="rounded-xl bg-orange-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">Save Pautang</button>
+                <button id="savePautangBtn" type="submit" class="rounded-xl bg-brand-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60">Save Pautang</button>
             </div>
         </div>
     </form>
@@ -217,7 +186,7 @@
         </div>
         <div class="rounded-xl bg-zinc-50 px-3 py-2">
             <p class="text-[11px] text-zinc-500">Remaining balance</p>
-            <p id="paymentRemainingBalance" class="text-sm font-bold text-orange-700">₱0.00</p>
+            <p id="paymentRemainingBalance" class="text-sm font-bold text-brand-700">₱0.00</p>
         </div>
         <div>
             <label for="paymentAmountInput" class="mb-1 block text-xs font-semibold text-zinc-500">Payment amount</label>
@@ -446,14 +415,17 @@ $(function () {
         }
 
         $saveBtn.prop('disabled', true).text('Saving...');
+        showBlockUI({ title: 'Saving pautang', subtitle: 'Please wait...' });
         try {
             const response = await axios.post(this.action, new FormData(this), {
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             });
+            hideBlockUI();
             await showAlert('success', response?.data?.message || 'Pautang created.');
             closeAddPautangModal();
             window.location.reload();
         } catch (error) {
+            hideBlockUI();
             const message = error?.response?.data?.errors
                 ? Object.values(error.response.data.errors).flat()[0]
                 : error?.response?.data?.message;
@@ -515,13 +487,16 @@ $(function () {
 
         try {
             $savePaymentBtn.prop('disabled', true).text('Saving...');
+            showBlockUI({ title: 'Recording payment', subtitle: 'Please wait...' });
             const response = await axios.post(`/pautang/${pautangId}/pay`, { amount }, {
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             });
+            hideBlockUI();
             await showAlert('success', response?.data?.message || 'Payment recorded.');
             closePaymentModal();
             window.location.reload();
         } catch (error) {
+            hideBlockUI();
             const message = error?.response?.data?.errors
                 ? Object.values(error.response.data.errors).flat()[0]
                 : error?.response?.data?.message;

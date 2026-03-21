@@ -5,32 +5,23 @@
 
 @section('content')
 
-<div class="mx-auto flex min-h-svh w-full max-w-md flex-col pb-28">
-
-    {{-- ── Header ── --}}
-    <div class="bg-gradient-to-br from-orange-900 to-orange-500 px-5 pb-6 pt-12">
-        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200/70">Settings</p>
-        <div class="mt-1 flex items-center justify-between gap-3">
-            <h1 style="font-family:'Playfair Display',serif;"
-                class="text-2xl font-extrabold text-white leading-tight">
-                Item List
-            </h1>
-            <div class="flex gap-2 shrink-0">
-                <button id="openAddItemModal" type="button"
-                    class="flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-orange-700 active:scale-95 transition-transform shadow-sm">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-                    Add Item
-                </button>
-                <a href="{{ route('settings.index') }}"
-                   class="flex items-center gap-1 rounded-xl bg-white/20 border border-white/30 px-3 py-2 text-[11px] font-bold text-white active:scale-95 transition-transform">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                    Back
-                </a>
-            </div>
+<x-ui.mobile-page eyebrow="Settings" title="Item List" contentPaddingTop="pt-4">
+    <x-slot:actions>
+        <div class="flex shrink-0 gap-2">
+            <button id="openAddItemModal" type="button"
+                class="flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-brand-700 shadow-sm transition-transform active:scale-95">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                Add Item
+            </button>
+            <a href="{{ route('settings.index') }}"
+                class="flex items-center gap-1 rounded-xl border border-white/30 bg-white/20 px-3 py-2 text-[11px] font-bold text-white transition-transform active:scale-95">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                Back
+            </a>
         </div>
-    </div>
+    </x-slot:actions>
 
-    <div class="flex flex-col gap-3 px-4 pt-4">
+    <div class="flex flex-col gap-3">
 
         {{-- Search bar --}}
         <div class="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-sm shadow-black/5">
@@ -63,7 +54,7 @@
                     <div class="flex items-center gap-2.5 px-3 py-2.5">
 
                         {{-- Initials badge --}}
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-xs font-extrabold text-orange-700">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-xs font-extrabold text-brand-700">
                             {{ strtoupper(substr($item->name, 0, 2)) }}
                         </div>
 
@@ -92,7 +83,7 @@
                         <div class="flex gap-1.5">
                             <button
                                 type="button"
-                                class="openEditItemModal rounded-lg bg-blue-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-700 active:scale-95 transition-transform"
+                                class="openEditItemModal rounded-lg bg-brand-100 px-2.5 py-1.5 text-[10px] font-semibold text-brand-700 active:scale-95 transition-transform"
                                 data-item-id="{{ $item->id }}"
                                 data-update-url="{{ route('settings.items.update', $item) }}"
                                 data-name="{{ $item->name }}"
@@ -116,7 +107,7 @@
                 </div>
             @empty
                 <div id="emptyStateCard" class="empty-state-card flex flex-col items-center justify-center rounded-2xl bg-white py-12 text-center shadow-sm">
-                    <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-2xl">📦</div>
+                    <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-2xl">📦</div>
                     <p class="text-sm font-semibold text-zinc-700">No items yet</p>
                     <p class="mt-1 text-xs text-zinc-400">Tap Add Item to create your first product.</p>
                 </div>
@@ -125,7 +116,7 @@
         </div>
 
     </div>
-</div>
+</x-ui.mobile-page>
 
 {{-- ── Add Item Modal ── --}}
 <x-modal id="addItemModal" title="Add Item" closeButtonId="closeAddItemModal">
@@ -224,7 +215,7 @@ $(document).ready(function () {
                  data-name="${escapeHtml(toLower(item.name))}"
                  data-price="${escapeHtml(item.price)}">
                 <div class="flex items-center gap-2.5 px-3 py-2.5">
-                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-xs font-extrabold text-orange-700">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-xs font-extrabold text-brand-700">
                         ${escapeHtml(getInitials(item.name))}
                     </div>
                     <div class="flex-1 min-w-0">
@@ -241,7 +232,7 @@ $(document).ready(function () {
                     <div class="flex gap-1.5">
                         <button
                             type="button"
-                            class="openEditItemModal rounded-lg bg-blue-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-700 active:scale-95 transition-transform"
+                            class="openEditItemModal rounded-lg bg-brand-100 px-2.5 py-1.5 text-[10px] font-semibold text-brand-700 active:scale-95 transition-transform"
                             data-item-id="${item.id}"
                             data-update-url="/settings/items/${item.id}"
                             data-name="${escapeHtml(item.name)}"
@@ -299,7 +290,7 @@ $(document).ready(function () {
         if (!Array.isArray(items) || !items.length) {
             $itemList.html(`
                 <div class="flex flex-col items-center justify-center rounded-2xl bg-white py-12 text-center shadow-sm">
-                    <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-2xl">📦</div>
+                    <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-2xl">📦</div>
                     <p class="text-sm font-semibold text-zinc-700">No matching items</p>
                     <p class="mt-1 text-xs text-zinc-400">Try another keyword.</p>
                 </div>
@@ -349,12 +340,14 @@ $(document).ready(function () {
         $('#btnText').text('Saving...');
         $('#btnArrow').hide();
         $('#saveItemBtn').prop('disabled', true);
+        showBlockUI({ title: 'Saving item', subtitle: 'Please wait...' });
 
         try {
             const formData = new FormData($form[0]);
             const response = await axios.post('{{ route('settings.items.store') }}', formData, {
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             });
+            hideBlockUI();
             closeModal();
             if (response?.data?.item) {
                 appendItemCard(response.data.item);
@@ -367,6 +360,7 @@ $(document).ready(function () {
                 showConfirmButton: false
             });
         } catch (err) {
+            hideBlockUI();
             await showValidationAlert('Add item failed', err);
         } finally {
             $('#btnText').text('Save Item');
@@ -392,6 +386,7 @@ $(document).ready(function () {
         $('#editBtnText').text('Updating...');
         $('#editBtnArrow').hide();
         $('#updateItemBtn').prop('disabled', true);
+        showBlockUI({ title: 'Updating item', subtitle: 'Please wait...' });
 
         try {
             const response = await axios.post(url, {
@@ -403,6 +398,7 @@ $(document).ready(function () {
             }, {
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             });
+            hideBlockUI();
             closeEditModal();
             if (response?.data?.item) {
                 replaceItemCard(response.data.item);
@@ -415,6 +411,7 @@ $(document).ready(function () {
                 showConfirmButton: false
             });
         } catch (err) {
+            hideBlockUI();
             await showValidationAlert('Update item failed', err);
         } finally {
             $('#editBtnText').text('Update Item');
@@ -441,12 +438,14 @@ $(document).ready(function () {
         if (!result.isConfirmed) return;
 
         try {
+            showBlockUI({ title: 'Deleting item', subtitle: 'Please wait...' });
             const response = await axios.post(url, {
                 _method: 'DELETE',
                 _token: csrfToken,
             }, {
                 headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
             });
+            hideBlockUI();
             removeItemCard(itemId || response?.data?.id);
             await Swal.fire({
                 icon: 'success',
@@ -456,6 +455,7 @@ $(document).ready(function () {
                 showConfirmButton: false
             });
         } catch (err) {
+            hideBlockUI();
             await Swal.fire({
                 icon: 'error',
                 title: 'Delete failed',
@@ -472,12 +472,15 @@ $(document).ready(function () {
 
         searchTimer = setTimeout(async () => {
             try {
+                showBlockUI({ title: 'Searching items', subtitle: 'Please wait...' });
                 const response = await axios.get('{{ route('settings.items.search') }}', {
                     params: { q },
                     headers: { 'Accept': 'application/json' }
                 });
+                hideBlockUI();
                 renderItems(response?.data?.items || []);
             } catch (err) {
+                hideBlockUI();
                 await Swal.fire({
                     icon: 'error',
                     title: 'Search failed',

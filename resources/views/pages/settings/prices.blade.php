@@ -4,39 +4,16 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
-<main class="mx-auto flex min-h-svh w-full max-w-md flex-col pb-28">
-    <div class="bg-gradient-to-br from-orange-900 to-orange-500 px-5 pb-6 pt-12">
-        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-200/70">Settings</p>
-        <div class="mt-1 flex items-center justify-between gap-3">
-            <div>
-                <h1 style="font-family:'Playfair Display',serif;" class="text-2xl font-extrabold leading-tight text-white">
-                    Price History
-                </h1>
-                <p class="mt-1 text-[11px] text-orange-100/90">
-                    Review all item price updates and change notes.
-                </p>
-            </div>
-            <a href="{{ route('settings.index') }}"
-               class="rounded-xl border border-white/30 bg-white/20 px-3 py-2 text-[11px] font-bold text-white active:scale-95 transition-transform">
-                Back
-            </a>
-        </div>
-    </div>
-
-    <div class="px-4 pt-3">
+<x-ui.mobile-page
+    eyebrow="Settings"
+    title="Price History"
+    subtitle="Review all item price updates and change notes."
+    :back-href="route('settings.index')"
+>
         <div class="mb-3 grid grid-cols-3 gap-2">
-            <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Entries</p>
-                <p class="mt-1 text-sm font-extrabold text-zinc-900">{{ $priceHistories->count() }}</p>
-            </div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Initial</p>
-                <p class="mt-1 text-sm font-extrabold text-zinc-900">{{ $priceHistories->whereNull('old_price')->count() }}</p>
-            </div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm shadow-black/5">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Updates</p>
-                <p class="mt-1 text-sm font-extrabold text-zinc-900">{{ $priceHistories->whereNotNull('old_price')->count() }}</p>
-            </div>
+            <x-ui.stat-card label="Entries" :value="$priceHistories->count()" />
+            <x-ui.stat-card label="Initial" :value="$priceHistories->whereNull('old_price')->count()" />
+            <x-ui.stat-card label="Updates" :value="$priceHistories->whereNotNull('old_price')->count()" />
         </div>
 
         <div class="mb-2">
@@ -44,10 +21,7 @@
                 class="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 outline-none" />
         </div>
 
-        <section class="overflow-hidden rounded-2xl bg-white shadow-sm shadow-black/5 ring-1 ring-black/5">
-            <div class="border-b border-zinc-100 px-4 py-2.5">
-                <h2 class="text-xs font-bold uppercase tracking-wide text-zinc-500">Recent Changes</h2>
-            </div>
+        <x-ui.section-card title="Recent Changes">
             <div id="priceHistoryList" class="divide-y divide-zinc-100">
             @forelse ($priceHistories as $history)
                 @php
@@ -101,9 +75,8 @@
             <div id="priceHistoryEmptyFiltered" class="hidden px-4 py-6 text-center text-sm text-zinc-400">
                 No matching history found.
             </div>
-        </section>
-    </div>
-</main>
+        </x-ui.section-card>
+</x-ui.mobile-page>
 
 <x-mobile-bottom-nav />
 @endsection

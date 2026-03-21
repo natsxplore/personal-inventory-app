@@ -18,11 +18,24 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::updateOrCreate([
-            'email' => 'admin@sophia-store.com',
+        $email = 'admin@sophia-store.com';
+        $username = 'abiva';
+
+        $user = User::query()
+            ->where('email', $email)
+            ->orWhere('username', $username)
+            ->first();
+
+        if (!$user) {
+            $user = new User();
+        }
+
+        $user->fill([
+            'email' => $email,
             'name' => 'Sophia Store',
-        ], [
+            'username' => $username,
             'password' => Hash::make('SOPHIASTORE@2026'),
         ]);
+        $user->save();
     }
 }

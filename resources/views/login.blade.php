@@ -27,15 +27,15 @@
                 @csrf
 
                 <x-form-input
-                    id="email"
-                    name="email"
-                    type="email"
-                    label="Email Address"
-                    icon="<i class='fa-solid fa-cloud'></i>"
-                    :value="old('email')"
-                    placeholder="you@example.com"
-                    autocomplete="email"
-                    inputmode="email"
+                    id="login"
+                    name="login"
+                    type="text"
+                    label="Username or Email"
+                    icon="<i class='fa-solid fa-user'></i>"
+                    :value="old('login')"
+                    placeholder="username or you@example.com"
+                    autocomplete="username"
+                    inputmode="text"
                 />
                 <x-form-input
                     id="password"
@@ -48,7 +48,7 @@
                 />
 
                 <label class="flex items-center gap-2 text-sm text-slate-600">
-                    <input type="checkbox" name="remember" class="h-4 w-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500" />
+                    <input type="checkbox" name="remember" class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                     Remember me
                 </label>
     
@@ -86,7 +86,7 @@ $(document).ready(function () {
 
         try {
             const response = await axios.post('{{ route('login.attempt') }}', {
-                email: $('#email').val(),
+                login: $('#login').val(),
                 password: $('#password').val(),
                 remember: $('input[name="remember"]').is(':checked') ? 1 : 0,
             }, {

@@ -7,11 +7,13 @@ use Illuminate\Validation\ValidationException;
 
 class AuthService
 {
-    public function login(array $credentials, bool $remember = false): void
+    public function login(string $login, string $password, bool $remember = false): void
     {
-        if (!Auth::attempt($credentials, $remember)) {
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        if (!Auth::attempt([$field => $login, 'password' => $password], $remember)) {
             throw ValidationException::withMessages([
-                'email' => __('auth.failed'),
+                'login' => __('auth.failed'),
             ]);
         }
     }

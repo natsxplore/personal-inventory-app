@@ -6,12 +6,12 @@
     'backLabel' => 'Back',
     'headerPaddingBottom' => 'pb-6',
     'contentPaddingTop' => 'pt-3',
-    'contentOffsetClass' => '-mt-3',
+    'contentOffsetClass' => 'mt-3',
     'headerId' => null,
     'infoId' => null,
 ])
 
-<main {{ $attributes->class('mx-auto flex min-h-svh w-full max-w-md flex-col pb-28') }}>
+<main {{ $attributes->class('mx-auto flex min-h-svh w-full max-w-md flex-col pb-32') }}>
     <div id="{{ $headerId }}" class="rounded-b-[2rem] bg-brand-700 px-5 pt-10 text-white shadow-lg shadow-brand-900/20 {{ $headerPaddingBottom }}">
         <div class="flex items-start justify-between gap-3">
             <div id="{{ $infoId }}" class="min-w-0">

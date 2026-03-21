@@ -12,15 +12,15 @@
 <x-ui.mobile-page
     eyebrow="Sophia Store"
     title="Settings"
-    headerPaddingBottom="pb-14"
-    contentOffsetClass="-mt-8"
+    headerPaddingBottom="pb-8"
+    contentOffsetClass="mt-2"
     contentPaddingTop="pt-0"
     headerId="settingsHeader"
     infoId="settingsHeaderInfo"
 >
     <div class="flex flex-col gap-4">
 
-        {{-- ── Profile card (overlaps header) ── --}}
+        {{-- ── Profile card ── --}}
         <div class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-md shadow-black/10">
             <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-xl font-bold text-brand-700">
                 {{ strtoupper(substr(auth()->user()->name ?? 'S', 0, 1)) }}

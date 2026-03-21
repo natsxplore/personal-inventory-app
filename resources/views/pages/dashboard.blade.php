@@ -6,7 +6,7 @@
 @section('content')
 <x-ui.seasonal-effects />
 
-<section class="mx-auto min-h-[100dvh] w-full max-w-md bg-[#f5f0eb] pb-24">
+<section class="mx-auto min-h-[100dvh] w-full max-w-md bg-[#f5f0eb] pb-32">
     <header id="dashHeader" class="rounded-b-[2rem] bg-brand-700 px-5 pb-7 pt-10 text-white shadow-lg shadow-brand-900/20">
         <div class="flex items-start justify-between gap-3">
             <div id="dashHeaderInfo">
@@ -14,12 +14,6 @@
                 <h1 class="mt-1 text-2xl font-bold">Sophia Store</h1>
                 <p class="mt-1 text-xs text-brand-100/90">{{ now()->format('l, F j Y') }}</p>
             </div>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="rounded-xl bg-white/20 px-3 py-2 text-xs font-semibold backdrop-blur active:scale-95 transition-transform">
-                    Logout
-                </button>
-            </form>
         </div>
 
         <div class="mt-4 grid grid-cols-3 gap-2">
@@ -38,7 +32,7 @@
         </div>
     </header>
 
-    <main class="-mt-3 space-y-3 px-4">
+    <main class="mt-3 space-y-3 px-4">
         <div class="grid grid-cols-2 gap-2.5">
             <article class="rounded-2xl bg-white p-3.5 shadow-sm shadow-black/5 ring-1 ring-black/5">
                 <p class="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Today's Sales</p>

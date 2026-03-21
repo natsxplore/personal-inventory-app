@@ -3,9 +3,14 @@
 @section('title', 'Login — Sophia Store')
 
 @section('content')
-<section class="relative min-h-[100dvh] overflow-hidden bg-slate-950">
+<x-ui.seasonal-effects
+    header-selector="#loginSeasonHeader"
+    info-selector="#loginSeasonInfo"
+/>
+
+<section id="loginSeasonHeader" class="relative min-h-[100dvh] overflow-hidden bg-slate-950">
     <div class="relative z-10 flex min-h-[100dvh] flex-col justify-center px-4 py-6">
-        <div class="mx-auto mb-4 w-full max-w-sm text-center text-white">
+        <div id="loginSeasonInfo" class="mx-auto mb-4 w-full max-w-sm text-center text-white">
             <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/40 bg-white/20 text-3xl backdrop-blur">
                 <span>🏪</span>
             </div>

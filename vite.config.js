@@ -14,5 +14,12 @@ export default defineConfig({
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },
+        // host: '0.0.0.0',  // Allow external access
+        // port: 5173,
+        // https: false,
+        // hmr: {
+        //     host: '172.20.10.12',  // Replace with your actual IP
+        //     protocol: 'ws',
+        // },
     },
 });

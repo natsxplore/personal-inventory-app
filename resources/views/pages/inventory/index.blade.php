@@ -4,11 +4,18 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#inventoryHeader"
+    info-selector="#inventoryHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Inventory"
     title="Stock Control"
     subtitle="Monitor stock levels, detect low inventory, and update quantity quickly."
     contentPaddingTop="pt-2"
+    headerId="inventoryHeader"
+    infoId="inventoryHeaderInfo"
 >
     <x-slot:actions>
         <div class="flex shrink-0 gap-2">

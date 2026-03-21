@@ -20,11 +20,18 @@
 @endpush
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#pautangHeader"
+    info-selector="#pautangHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Pautang"
     title="Listahan ng Pautang"
     subtitle=""
     contentPaddingTop="pt-2"
+    headerId="pautangHeader"
+    infoId="pautangHeaderInfo"
 >
     <x-slot:actions>
         <div class="flex shrink-0 gap-2">

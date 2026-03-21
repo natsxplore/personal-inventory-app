@@ -4,11 +4,18 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#salesHeader"
+    info-selector="#salesHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Sales"
     title="Sales Ledger"
     subtitle="Review recent transactions, monitor daily performance, and inspect sold items per invoice."
     contentPaddingTop="pt-2"
+    headerId="salesHeader"
+    infoId="salesHeaderInfo"
 >
     <x-slot:actions>
         <div class="flex shrink-0 gap-2">

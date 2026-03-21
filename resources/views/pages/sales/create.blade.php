@@ -4,12 +4,19 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#salesCreateHeader"
+    info-selector="#salesCreateHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Sales"
     title="Create Sale"
     subtitle="Build a new transaction by selecting items, adjusting quantity, and confirming payment."
     :back-href="route('sales.index')"
     contentPaddingTop="pt-4"
+    headerId="salesCreateHeader"
+    infoId="salesCreateHeaderInfo"
 >
     <form id="saleForm" method="POST" action="{{ route('sales.store') }}" class="flex flex-col gap-3">
         @csrf

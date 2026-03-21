@@ -14,6 +14,7 @@
         @stack('styles')
     </head>
     <body class="min-h-screen font-sans text-zinc-800 antialiased @yield('body_class', 'bg-gray-100')">
+        
         @yield('content')
 
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

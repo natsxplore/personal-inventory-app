@@ -4,8 +4,12 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#settingsItemsHeader"
+    info-selector="#settingsItemsHeaderInfo"
+/>
 
-<x-ui.mobile-page eyebrow="Settings" title="Item List" contentPaddingTop="pt-4">
+<x-ui.mobile-page eyebrow="Settings" title="Item List" contentPaddingTop="pt-4" headerId="settingsItemsHeader" infoId="settingsItemsHeaderInfo">
     <x-slot:actions>
         <div class="flex shrink-0 gap-2">
             <button id="openAddItemModal" type="button"

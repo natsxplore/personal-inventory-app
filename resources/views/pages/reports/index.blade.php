@@ -4,11 +4,18 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#reportsHeader"
+    info-selector="#reportsHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Reports"
     title="Analytics"
     subtitle="Performance snapshot for sales, returns, utang, and top items."
     :back-href="route('dashboard')"
+    headerId="reportsHeader"
+    infoId="reportsHeaderInfo"
 >
         <div class="mb-3 grid grid-cols-3 gap-2">
             <x-ui.stat-card label="Today Net" :value="'₱' . number_format($todayNet ?? 0, 2)" />

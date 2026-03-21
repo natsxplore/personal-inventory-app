@@ -4,12 +4,19 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#settingsHeader"
+    info-selector="#settingsHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Sophia Store"
     title="Settings"
     headerPaddingBottom="pb-14"
     contentOffsetClass="-mt-8"
     contentPaddingTop="pt-0"
+    headerId="settingsHeader"
+    infoId="settingsHeaderInfo"
 >
     <div class="flex flex-col gap-4">
 

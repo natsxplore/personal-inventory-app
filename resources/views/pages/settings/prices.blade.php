@@ -4,11 +4,18 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#settingsPricesHeader"
+    info-selector="#settingsPricesHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Settings"
     title="Price History"
     subtitle="Review all item price updates and change notes."
     :back-href="route('settings.index')"
+    headerId="settingsPricesHeader"
+    infoId="settingsPricesHeaderInfo"
 >
         <div class="mb-3 grid grid-cols-3 gap-2">
             <x-ui.stat-card label="Entries" :value="$priceHistories->count()" />

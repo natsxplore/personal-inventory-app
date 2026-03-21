@@ -4,10 +4,12 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects />
+
 <section class="mx-auto min-h-[100dvh] w-full max-w-md bg-[#f5f0eb] pb-24">
-    <header class="rounded-b-[2rem] bg-brand-700 px-5 pb-7 pt-10 text-white shadow-lg shadow-brand-900/20">
+    <header id="dashHeader" class="rounded-b-[2rem] bg-brand-700 px-5 pb-7 pt-10 text-white shadow-lg shadow-brand-900/20">
         <div class="flex items-start justify-between gap-3">
-            <div>
+            <div id="dashHeaderInfo">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-100">Today</p>
                 <h1 class="mt-1 text-2xl font-bold">Sophia Store</h1>
                 <p class="mt-1 text-xs text-brand-100/90">{{ now()->format('l, F j Y') }}</p>

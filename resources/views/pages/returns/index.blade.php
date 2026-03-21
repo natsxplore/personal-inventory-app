@@ -4,12 +4,19 @@
 @section('body_class', 'bg-[#f5f0eb]')
 
 @section('content')
+<x-ui.seasonal-effects
+    header-selector="#returnsHeader"
+    info-selector="#returnsHeaderInfo"
+/>
+
 <x-ui.mobile-page
     eyebrow="Returns"
     title="Sales Return"
     subtitle="Select sold items, set return quantity, and process refund safely."
     :back-href="route('dashboard')"
     contentPaddingTop="pt-4"
+    headerId="returnsHeader"
+    infoId="returnsHeaderInfo"
 >
     <form id="returnForm" method="POST" action="{{ route('returns.store') }}" class="flex flex-col gap-3">
         @csrf
